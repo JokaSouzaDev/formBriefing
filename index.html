@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Briefing Direto | Orçamento Web Premium</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg: #09090b; /* Preto profundo elegante */
+            --card-bg: #141416; /* Cinza escuro premium */
+            --border: #27272a; /* Borda sutil */
+            --border-focus: #6366f1; /* Roxo Indigo */
+            --accent-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 100%); /* Roxo para Violeta */
+            --text: #f4f4f5;
+            --text-muted: #a1a1aa;       }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        .container { width: 100%; max-width: 640px; }
+
+        header { text-align: center; margin-bottom: 36px; }
+        header h1 { font-size: 2rem; font-weight: 700; margin-bottom: 10px; background: var(--accent-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        header p { color: var(--text-muted); font-size: 0.95rem; }
+
+        form {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 36px;
+        }
+
+        .question-block { margin-bottom: 24px; }
+        .question-block label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 8px; color: #f4f4f5; letter-spacing: -0.01em; }
+        
+        input[type="text"], input[type="email"], select, textarea {
+            width: 100%;
+            background: #18181b;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px 16px;
+            color: var(--text);
+            font-size: 0.95rem;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+        input:focus, select:focus, textarea:focus { 
+            border-color: var(--border-focus); 
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+        }
+        textarea { height: 80px; resize: none; }
+
+        .options-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+        .option-card { position: relative; cursor: pointer; }
+        .option-card input { position: absolute; opacity: 0; }
+        .tile {
+            background: #18181b;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px 8px;
+            text-align: center;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            transition: all 0.2s ease;
+            user-select: none;
+        }
+        .option-card input:checked + .tile {
+            background: rgba(99, 102, 241, 0.1);
+            border-color: var(--border-focus);
+            color: #fff;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 14px;
+            background: var(--accent-gradient);
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.2s;
+            margin-top: 16px;
+        }
+        .btn-submit:hover { opacity: 0.9; }
+        .btn-submit:disabled { opacity: 0.4; cursor: not-allowed; }
+
+        #successSection { display: none; text-align: center; padding: 24px 0; }
+        #successSection h2 { font-size: 1.5rem; color: #a855f7; margin-bottom: 12px; }
+
+        .error-message { color: #f87171; text-align: center; margin-top: 15px; font-size: 0.85rem; display: none; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Simulador de Orçamento</h1>
+            <p>Responda às 10 perguntas rápidas para precificação do projeto.</p>
+        </header>
+
+        <form id="briefingForm" action="https://api.staticforms.dev/submit" method="POST">
+            <input type="hidden" name="apiKey" value="sf_8261a6cd56028bf70b3f40d2">
+            <input type="hidden" name="subject" value="Novo Orçamento Solicitado - One Page">
+
+            <div id="formFields">
+                <!-- 1. Nome -->
+                <div class="question-block">
+                    <label for="name">1. Nome do Responsável ou Empresa *</label>
+                    <input type="text" id="name" name="name" placeholder="Como podemos te chamar?" required>
+                </div>
+
+                <!-- 2. Email -->
+                <div class="question-block">
+                    <label for="email">2. E-mail de Contato *</label>
+                    <input type="email" id="email" name="email" placeholder="seu@email.com" required>
+                </div>
+
+                <!-- 3. WhatsApp -->
+                <div class="question-block">
+                    <label for="whatsapp">3. WhatsApp Comercial</label>
+                    <input type="text" id="whatsapp" name="whatsapp" placeholder="(00) 00000-0000">
+                </div>
+
+                <!-- 4. Tipo de Site -->
+                <div class="question-block">
+                    <label for="tipo_projeto">4. Qual modelo de site você precisa?</label>
+                    <select id="tipo_projeto" name="tipo_projeto">
+                        <option value="Landing Page">Landing Page (Página única de conversão)</option>
+                        <option value="Site Institucional">Site Institucional (Múltiplas páginas da empresa)</option>
+                        <option value="E-commerce">E-commerce (Loja Virtual para vendas)</option>
+                        <option value="Portal / Customizado">Plataforma Customizada / Sistema Web</option>
+                    </select>
+                </div>
+
+                <!-- 5. Páginas/Seções -->
+                <div class="question-block">
+                    <label>5. Quais seções não podem faltar no projeto?</label>
+                    <div class="options-grid">
+                        <label class="option-card"><input type="checkbox" name="sec_sobre" value="Sim"><div class="tile">Quem Somos</div></label>
+                        <label class="option-card"><input type="checkbox" name="sec_servicos" value="Sim"><div class="tile">Serviços</div></label>
+                        <label class="option-card"><input type="checkbox" name="sec_portfolio" value="Sim"><div class="tile">Portfólio</div></label>
+                        <label class="option-card"><input type="checkbox" name="sec_depoimentos" value="Sim"><div class="tile">Depoimentos</div></label>
+                    </div>
+                </div>
+
+                <!-- 6. Recursos Extras -->
+                <div class="question-block">
+                    <label>6. Selecione as integrações técnicas necessárias:</label>
+                    <div class="options-grid">
+                        <label class="option-card"><input type="checkbox" name="rec_whatsapp" value="Sim"><div class="tile">Botão Whats</div></label>
+                        <label class="option-card"><input type="checkbox" name="rec_agendamento" value="Sim"><div class="tile">Agendamento</div></label>
+                        <label class="option-card"><input type="checkbox" name="rec_pagamento" value="Sim"><div class="tile">Checkout</div></label>
+                        <label class="option-card"><input type="checkbox" name="rec_seo" value="Sim"><div class="tile">SEO Otimizado</div></label>
+                    </div>
+                </div>
+
+                <!-- 7. Identidade Visual -->
+                <div class="question-block">
+                    <label for="identidade_visual">7. Como está a sua identidade visual / logotipo?</label>
+                    <select id="identidade_visual" name="identidade_visual">
+                        <option value="Pronta e Completa">Já tenho manual de identidade completo</option>
+                        <option value="Apenas Logotipo">Tenho apenas uma logo básica</option>
+                        <option value="Criar do zero">Não tenho nada, faremos do zero</option>
+                    </select>
+                </div>
+
+                <!-- 8. Produção de Conteúdo -->
+                <div class="question-block">
+                    <label for="conteudo">8. Quem fornecerá os textos e imagens do site?</label>
+                    <select id="conteudo" name="conteudo">
+                        <option value="Cliente fornece tudo">Eu vou fornecer os textos e imagens</option>
+                        <option value="Precisa de Copy e Imagens">Preciso de apoio com Copywriting e Banco de fotos</option>
+                    </select>
+                </div>
+
+                <!-- 9. Orçamento Alocado -->
+                <div class="question-block">
+                    <label for="orcamento">9. Qual a verba estimada para o projeto?</label>
+                    <select id="orcamento" name="orcamento_estimado">
+                        <option value="Ate R$ 1.000">Até R$ 1.000</option>
+                        <option value="R$ 1k a R$ 3k">R$ 1.000 a R$ 3.000</option>
+                        <option value="R$ 3k a R$ 6k">R$ 3.000 a R$ 6.000</option>
+                        <option value="R$ 6k a R$ 12k">R$ 6.000 a R$ 12.000</option>
+                        <option value="Acima de R$ 12k">Acima de R$ 12.000</option>
+                    </select>
+                </div>
+
+                <!-- 10. Prazo -->
+                <div class="question-block">
+                    <label for="prazo">10. Qual é o seu prazo ideal para lançamento?</label>
+                    <input type="text" id="prazo" name="prazo" placeholder="Ex: 20 dias, 1 mês...">
+                </div>
+
+                <button type="submit" class="btn-submit" id="btnSubmit">Calcular e Enviar Proposta</button>
+            </div>
+
+            <div id="successSection">
+                <h2>Proposta Solicitada!</h2>
+                <p style="color: var(--text-muted); line-height: 1.6; font-size: 0.95rem;">
+                    Nossa inteligência comercial guardou suas variáveis de escopo.<br>Analisaremos os dados e entraremos em contato pelo WhatsApp fornecido.
+                </p>
+            </div>
+
+            <div class="error-message" id="errorMessage">Ocorreu um erro. Por favor, tente novamente.</div>
+        </form>
+    </div>
+
+    <script>
+        const form = document.getElementById('briefingForm');
+        const btnSubmit = document.getElementById('btnSubmit');
+        const formFields = document.getElementById('formFields');
+        const successSection = document.getElementById('successSection');
+        const errorMessage = document.getElementById('errorMessage');
+
+        ['name', 'email'].forEach(id => {
+            document.getElementById(id).addEventListener('input', function() {
+                this.style.borderColor = 'var(--border)';
+            });
+        });
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const nameInput = document.getElementById('name');
+            const emailInput = document.getElementById('email');
+            let valid = true;
+
+            if (!nameInput.value.trim()) { nameInput.style.borderColor = '#f87171'; valid = false; }
+            if (!emailInput.value.trim() || !emailInput.value.includes('@')) { emailInput.style.borderColor = '#f87171'; valid = false; }
+            
+            if (!valid) return;
+
+            btnSubmit.disabled = true;
+            btnSubmit.textContent = 'Processando escopo...';
+            errorMessage.style.display = 'none';
+
+            const formData = new FormData(form);
+            const object = {};
+            let customMessageSummary = "";
+
+            formData.forEach((value, key) => {
+                if (['apiKey', 'subject', 'name', 'email', 'whatsapp'].includes(key)) {
+                    object[key] = value;
+                } else {
+                    customMessageSummary += `${key.toUpperCase()}: ${value}\n`;
+                }
+            });
+
+            object['message'] = customMessageSummary;
+
+            fetch(form.action, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify(object)
+            })
+            .then(response => {
+                if (response.ok) {
+                    formFields.style.display = 'none';
+                    successSection.style.display = 'block';
+                } else {
+                    throw new Error();
+                }
+            })
+            .catch(() => {
+                btnSubmit.disabled = false;
+                btnSubmit.textContent = 'Calcular e Enviar Proposta';
+                errorMessage.style.display = 'block';
+            });
+        });
+    </script>
+</body>
+</html>
